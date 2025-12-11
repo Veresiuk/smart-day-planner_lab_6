@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Smart Day Planner</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Smart Day Planner</h1>
+    <div class="weather">
+      <h2>Weather</h2>
+      <p>Condition: {{ weather.condition if weather else 'unknown' }}</p>
+      {% if plan %}
+        <h2>Plan (for user: {{ plan.user_id }})</h2>
+        <ul>
+          {% for a in plan.activities %}
+            <li>{{ a.name }} — {{ a.type }} (priority {{ a.priority }})</li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p>No plan yet. Use API to set preferences or wait for scheduler.</p>
+      {% endif %}
+      <form action="/api/force_update" method="post">
+        <button type="submit">Refresh Plan</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
